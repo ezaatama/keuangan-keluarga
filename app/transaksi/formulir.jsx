@@ -16,15 +16,18 @@ export async function FormulirTransaksi({ anggota, transaksi }) {
     const [dompet, kategori, target] = await Promise.all([dompetTersedia(anggota), kategoriAktif(anggota, transaksi.kategori_id), daftarTarget(anggota)]);
 
     const terkunci = transaksi.tagihan_id || transaksi.utang_id; // pembayaran tagihan dan utang tidak boleh berubah jenis
-    const jenis = Object.keys(JENIS_TRANSAKSI).filter((j) => (terkunci ? j === transaksi.jenis : j !== 'transfer' || anggota.peran !== 'anak'));
+    // Transfer butuh dua dompet, setoran butuh target.
+    const bisa = { transfer: anggota.peran !== 'anak' && dompet.length > 1, setor: target.length > 0 };
+    const jenis = Object.keys(JENIS_TRANSAKSI).filter((j) => (terkunci ? j === transaksi.jenis : bisa[j] ?? true));
+    const jenisAwal = transaksi.id || jenis.includes(transaksi.jenis) ? transaksi.jenis : 'keluar';
     const petakKategori = (j) => kategori.filter((k) => k.jenis === j).map((k) => [k.id, k.nama, ...ikonUntuk(k.nama)]);
 
     return (
         <Halaman judul={judul} menu="transaksi">
             <Kepala ikon="transaksi" judul={judul} />
             {dompet.length === 0 ? <TanpaDompet /> : (
-                <Formulir className="in sec sempit" aksi={simpanTransaksi.bind(null, transaksi.id ?? null)} awal={{ jenis: transaksi.jenis }}>
-                    <PilihanIkon nama="jenis" label="Jenis" pilihan={jenis.map((j) => [j, JENIS_TRANSAKSI[j], ...GAMBAR_JENIS[j]])} nilai={transaksi.jenis} />
+                <Formulir className="in sec sempit" aksi={simpanTransaksi.bind(null, transaksi.id ?? null)} awal={{ jenis: jenisAwal }}>
+                    <PilihanIkon nama="jenis" label="Jenis" pilihan={jenis.map((j) => [j, JENIS_TRANSAKSI[j], ...GAMBAR_JENIS[j]])} nilai={jenisAwal} />
                     <Isian nama="jumlah" label="Jumlah (Rp)" tipe="uang" nilai={transaksi.jumlah} required />
                     <Pilihan nama="dompet_id" label="Dompet" pilihan={pilihanDompet(dompet)} nilai={transaksi.dompet_id} />
                     <Jika isian="jenis" salahSatu={['transfer']}>

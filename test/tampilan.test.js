@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mock, test } from 'node:test';
-import { garisHalus, ikonUntuk, rupiah } from '../lib/tampilan.js';
+import { garisHalus, ikonUntuk, rupiah, rupiahPendek } from '../lib/tampilan.js';
 import { teksSisaWaktu } from '../lib/tanggal.js';
 
 test('sisa waktu dalam hari, bulan, dan tahun', () => {
@@ -24,4 +24,5 @@ test('ikon mengikuti kata di nama', () => {
 
 test('format rupiah', () => {
     assert.deepEqual([0, 1500, -2000000].map(rupiah), ['Rp0', 'Rp1.500', '−Rp2.000.000']);
+    assert.deepEqual([0, 1500, 27685000, -2000000, 1e9].map(rupiahPendek), ['Rp0', 'Rp1,5 rb', 'Rp27,7 jt', '−Rp2 jt', 'Rp1 M']);
 });

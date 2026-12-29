@@ -14,6 +14,7 @@ export default async function BayarUtang({ params }) {
         <FormulirBayar
             anggota={anggota} menu="tagihan" aksi={bayarUtang.bind(null, utang.id)} jumlah={saran}
             judul={`${kitaBerutang ? 'Bayar cicilan ke' : 'Terima dari'} ${utang.pihak}`}
+            ikon={kitaBerutang ? 'keluar' : 'masuk'}
             labelDompet={kitaBerutang ? 'Dari dompet' : 'Masuk ke dompet'}
         />
     );

@@ -30,7 +30,7 @@ export default async function Tagihan() {
                             <section key={jenis}>
                                 <h2>{judul}</h2>
                                 {daftar.map((u) => <BarisUtang key={u.id} u={u} bisaDiubah={admin} />)}
-                                {daftar.length === 0 && <p className="empty">Tidak ada catatan.</p>}
+                                {daftar.length === 0 && <p className="empty">Belum ada catatan. {admin ? 'Tekan Tambah utang untuk mencatatnya.' : 'Admin keluarga bisa menambahkannya.'}</p>}
                             </section>
                         );
                     })}

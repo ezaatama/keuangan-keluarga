@@ -27,19 +27,25 @@ export default async function Transaksi({ searchParams }) {
             </Kepala>
             <div className="in sec">
                 <Form className="flt" action="/transaksi">
-                    <input className="f" type="search" name="cari" maxLength={100} placeholder="Cari catatan atau kategori" aria-label="Cari" defaultValue={cari} />
-                    <PilihLangsung className="f" name="bulan" aria-label="Bulan" defaultValue={bulan}>
-                        <option value="">Semua bulan</option>
-                        {pilihanBulan.map((b) => <option key={b} value={b}>{teksBulan(`${b}-01`)}</option>)}
-                    </PilihLangsung>
-                    <PilihLangsung className="f" name="jenis" aria-label="Jenis" defaultValue={jenis}>
-                        <option value="">Semua jenis</option>
-                        {Object.entries(JENIS_TRANSAKSI).map(([kunci, teks]) => <option key={kunci} value={kunci}>{teks}</option>)}
-                    </PilihLangsung>
+                    <label className="isian"><span>Cari</span><input className="f" type="search" name="cari" maxLength={100} placeholder="Catatan atau kategori" defaultValue={cari} /></label>
+                    <label className="isian">
+                        <span>Bulan</span>
+                        <PilihLangsung className="f" name="bulan" defaultValue={bulan}>
+                            <option value="">Semua bulan</option>
+                            {pilihanBulan.map((b) => <option key={b} value={b}>{teksBulan(`${b}-01`)}</option>)}
+                        </PilihLangsung>
+                    </label>
+                    <label className="isian">
+                        <span>Jenis</span>
+                        <PilihLangsung className="f" name="jenis" defaultValue={jenis}>
+                            <option value="">Semua jenis</option>
+                            {Object.entries(JENIS_TRANSAKSI).map(([kunci, teks]) => <option key={kunci} value={kunci}>{teks}</option>)}
+                        </PilihLangsung>
+                    </label>
                     <button className="alt">Cari</button>
                 </Form>
 
-                <div className="row sp" style={{ marginTop: 14 }}>
+                <div className="row sp atas-14">
                     <span className="soft">{total} transaksi</span>
                     <div>
                         <a className="txt" href={`/transaksi/csv?${saringan}`}>Unduh CSV</a>{' '}
@@ -47,8 +53,11 @@ export default async function Transaksi({ searchParams }) {
                     </div>
                 </div>
 
+                <h2 className="sr">Daftar transaksi</h2>
                 {isi.map((t) => <BarisTransaksi key={t.id} t={t} anggota={anggota} aksi="ubah" />)}
-                {isi.length === 0 && <Kosong>Tidak ada yang cocok. Ubah saringan atau catat transaksi baru.</Kosong>}
+                {isi.length === 0 && (
+                    <Kosong>{cari || bulan || jenis || total > 0 ? 'Tidak ada yang cocok. Ubah saringan atau catat transaksi baru.' : 'Belum ada transaksi. Mulai dengan menekan Catat transaksi.'}</Kosong>
+                )}
                 <PindahHalaman halaman={halaman} total={total} perHalaman={PER_HALAMAN} alamat={(n) => `/transaksi?${saringan}&halaman=${n}`} />
             </div>
         </Halaman>

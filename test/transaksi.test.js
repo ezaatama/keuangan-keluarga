@@ -4,7 +4,7 @@ import { hapusKategori, simpanKategori } from '../aksi/anggaran.js';
 import { simpanDompet } from '../aksi/keluarga.js';
 import { setor, simpanTarget } from '../aksi/tabungan.js';
 import { hapusTransaksi, pulihkanTransaksi, simpanTransaksi } from '../aksi/transaksi.js';
-import { daftarTransaksi } from '../lib/data.js';
+import { arusBulanIni, daftarTransaksi, pengeluaranPerKategori } from '../lib/data.js';
 import { batasPerKategori, saldoHarian, saldoPerDompet, terpakaiPerKategori } from '../lib/hitung.js';
 import { tugasHarian } from '../lib/notifikasi.js';
 import { bulanIni, hariIni, tambahBulan, tambahHari } from '../lib/tanggal.js';
@@ -145,4 +145,16 @@ test('CSV mengikuti saringan dan aman dari rumus', async () => {
     assert.ok(csv.includes(`"'=HYPERLINK(""x"")"`));
     assert.ok(!csv.includes('Lama'));
     assert.equal((await daftarTransaksi(admin, { saringan: { cari: 'hibur' } })).total, 2);
+});
+
+test('ringkasan dasbor: anak hanya mendapat angkanya sendiri, dan jumlah berjalan sampai hari ini', async () => {
+    const admin = await buatAdmin();
+    const anak = await tambahAnggota(admin, 'anak');
+    await sebagai(admin);
+    await catat(admin, { jumlah: '2.000' });
+    assert.deepEqual((await pengeluaranPerKategori(admin)).map((k) => k.total), [2000]);
+    assert.deepEqual(await pengeluaranPerKategori(anak), []);
+    const { keluar } = await arusBulanIni(admin);
+    assert.deepEqual([keluar.total, keluar.lalu, keluar.harian.length], [2000, 0, Number(hariIni().slice(8))]);
+    assert.equal((await arusBulanIni(anak)).keluar.total, 0);
 });

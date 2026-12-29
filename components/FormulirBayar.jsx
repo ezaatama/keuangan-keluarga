@@ -11,12 +11,12 @@ export const pilihanDompet = (dompet) => dompet.map((d) => [d.id, `${d.nama} (${
 export const TanpaDompet = () => <p className="in sec">Belum ada dompet yang bisa kamu pakai. Minta admin keluarga membagikan satu dompet untukmu.</p>;
 
 /** Dipakai bersama untuk bayar tagihan, cicilan utang, dan setoran tabungan. */
-export async function FormulirBayar({ anggota, judul, menu, aksi, jumlah = '', labelDompet = 'Dari dompet', periode }) {
+export async function FormulirBayar({ anggota, judul, menu, aksi, jumlah = '', labelDompet = 'Dari dompet', periode, ikon = 'keluar' }) {
     const dompet = await dompetTersedia(anggota);
 
     return (
         <Halaman judul={judul} menu={menu}>
-            <Kepala ikon="keluar" judul={judul} ket="Hanya mencatat. Tidak ada uang yang dipindahkan dari rekeningmu." />
+            <Kepala ikon={ikon} judul={judul} ket="Hanya mencatat. Tidak ada uang yang dipindahkan dari rekeningmu." />
             {dompet.length === 0 ? <TanpaDompet /> : (
                 <Formulir className="in sec sempit" aksi={aksi}>
                     {periode && <input type="hidden" name="periode_tagihan" value={periode} />}

@@ -99,3 +99,20 @@ test('dasbor menunjukkan tagihan yang mendesak', async () => {
     await ubah('tagihan', tagihan, { jatuh_tempo: '2999-01-01' });
     assert.doesNotMatch((await buka('/dasbor')).isi, /perlu segera dibayar/);
 });
+
+test('keluarga baru: pesan kosong sesuai, transfer dan setoran hanya ditawarkan jika bisa dipakai', async () => {
+    const admin = await buatAdmin();
+    await sebagai(admin);
+    assert.ok((await buka('/transaksi')).isi.includes('Belum ada transaksi.'));
+    assert.ok((await buka('/transaksi?cari=x')).isi.includes('Tidak ada yang cocok.'));
+    const ditawarkan = async (jenis) => (await buka(`/transaksi/create?jenis=${jenis}`)).isi.includes(`value="${jenis}"`);
+    assert.ok(!(await buka('/dasbor')).isi.includes('jenis=transfer'));
+    assert.equal(await ditawarkan('transfer'), false);
+    assert.equal(await ditawarkan('setor'), false);
+
+    await tambah('dompet', { keluarga_id: admin.keluarga_id, nama: 'Bank', jenis: 'rekening', saldo_awal: 0 });
+    await tambah('target_tabungan', { keluarga_id: admin.keluarga_id, nama: 'Liburan', nilai_target: 1000, tenggat: hariIni() });
+    assert.ok((await buka('/dasbor')).isi.includes('jenis=transfer'));
+    assert.equal(await ditawarkan('transfer'), true);
+    assert.equal(await ditawarkan('setor'), true);
+});

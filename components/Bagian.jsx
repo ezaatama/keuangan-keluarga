@@ -44,7 +44,7 @@ export function PindahHalaman({ halaman, total, perHalaman, alamat }) {
     if (terakhir <= 1) return null;
 
     return (
-        <div className="row sp" style={{ marginTop: 16 }} role="navigation" aria-label="Halaman daftar">
+        <div className="row sp atas-14" role="navigation" aria-label="Halaman daftar">
             {halaman > 1 ? <Link className="alt" href={alamat(halaman - 1)}>Lebih baru</Link> : <span />}
             <span className="soft">Halaman {halaman} dari {terakhir}</span>
             {halaman < terakhir ? <Link className="alt" href={alamat(halaman + 1)}>Lebih lama</Link> : <span />}

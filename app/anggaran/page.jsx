@@ -30,6 +30,7 @@ export default async function Anggaran() {
                 {admin && <Link className="btn" href="/kategori/create">Tambah kategori</Link>}
             </Kepala>
             <div className="in sec">
+                <h2 className="sr">Kategori pengeluaran</h2>
                 <div className="two rapat">
                     {pengeluaran.map((k) => <BarisAnggaran key={k.id} kategori={k} terpakai={terpakai[k.id]} batas={batas[k.id]} bisaDiubah={admin} />)}
                 </div>

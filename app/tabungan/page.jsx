@@ -19,6 +19,7 @@ export default async function Tabungan() {
                 {bukanAnak && <Link className="btn" href="/tabungan/create">Tambah target</Link>}
             </Kepala>
             <div className="in sec">
+                <h2 className="sr">Daftar target</h2>
                 {target.map((t) => <BarisTarget key={t.id} t={t} terkumpul={terkumpul[t.id] ?? 0} bisaDiubah={bukanAnak} />)}
                 {target.length === 0 && <Kosong>Belum ada target. Contoh: dana darurat atau liburan.</Kosong>}
             </div>

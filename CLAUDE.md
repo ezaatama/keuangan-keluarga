@@ -7,7 +7,7 @@ Tampilan wajib mengikuti [DESIGN.md](DESIGN.md).
 
 ```bash
 npm run dev            # buka http://localhost:3000
-npm test               # aturan uang dan hak akses, memakai database sementara*
+npm test               # aturan uang dan hak akses, memakai database test_sementara_*
 npm run test:halaman   # membangun website lalu membuka semua halaman untuk setiap peran
 npm run db:siapkan     # membuat tabel yang belum ada
 ```

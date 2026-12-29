@@ -47,7 +47,7 @@ export default async function Keluarga() {
                             <div className="row"><b className="num">{rupiah(d.saldo)}</b>{admin && <Link className="txt" href={`/dompet/${d.id}/edit`}>Ubah</Link>}</div>
                         </div>
                     ))}
-                    {dompet.length === 0 && <p className="empty">Belum ada dompet untukmu.</p>}
+                    {dompet.length === 0 && <p className="empty">Belum ada dompet untukmu. Minta admin keluarga membagikan satu.</p>}
                 </section>
                 {admin && <><Undangan keluargaId={anggota.keluarga_id} /><Aktivitas keluargaId={anggota.keluarga_id} /></>}
             </div>
@@ -79,7 +79,7 @@ async function Undangan({ keluargaId }) {
                     </div>
                 );
             })}
-            {undangan.length === 0 && <p className="empty">Tidak ada undangan.</p>}
+            {undangan.length === 0 && <p className="empty">Tidak ada undangan. Tekan Undang anggota untuk mengajak keluargamu.</p>}
         </section>
     );
 }

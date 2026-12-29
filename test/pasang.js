@@ -3,7 +3,7 @@ import { registerHooks } from 'node:module';
 import { basename } from 'node:path';
 
 const nama = basename(process.argv[1] ?? '').split('.')[0].replace(/\W/g, '');
-Object.assign(process.env, { NODE_ENV: 'test', DB_DATABASE: `${nama}`, APP_SECRET: 'kunci-khusus-test-'.repeat(3), APP_URL: 'http://uji.test', MAIL_HOST: '' });
+Object.assign(process.env, { NODE_ENV: 'test', DB_DATABASE: `test_sementara_${nama}`, APP_SECRET: 'kunci-khusus-test-'.repeat(3), APP_URL: 'http://uji.test', MAIL_HOST: '' });
 
 // Pengganti bagian Next.js supaya server action bisa dipanggil langsung dari test.
 const TIRUAN = {

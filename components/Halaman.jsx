@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers';
+import Form from 'next/form';
 import Link from 'next/link';
 import { pilihKeluarga } from '@/aksi/keluarga';
 import { keluar } from '@/aksi/akun';
@@ -32,57 +33,75 @@ export async function Halaman({ judul, menu, children }) {
     return (
         <>
             <title>{`${judul} · ${NAMA_APLIKASI}`}</title>
-            <header>
-                <div className="in">
-                    <div className="row sp">
-                        {anggota?.semua.length > 1 ? (
-                            <Formulir aksi={pilihKeluarga}>
-                                <PilihLangsung className="f pilih-keluarga" name="keluarga_id" aria-label="Pilih keluarga" defaultValue={anggota.keluarga_id} key={anggota.keluarga_id}>
-                                    {anggota.semua.map((k) => <option key={k.id} value={k.keluarga_id}>{k.nama_keluarga}</option>)}
-                                </PilihLangsung>
-                            </Formulir>
-                        ) : <Link className="brand" href="/">{anggota?.nama_keluarga ?? NAMA_APLIKASI}</Link>}
+            <div className="kerangka">
+                <div className="sisi">
+                    {anggota?.semua.length > 1 ? (
+                        <Formulir aksi={pilihKeluarga}>
+                            <PilihLangsung className="f pilih-keluarga" name="keluarga_id" aria-label="Pilih keluarga" defaultValue={anggota.keluarga_id} key={anggota.keluarga_id}>
+                                {anggota.semua.map((k) => <option key={k.id} value={k.keluarga_id}>{k.nama_keluarga}</option>)}
+                            </PilihLangsung>
+                        </Formulir>
+                    ) : <Merek nama={anggota?.nama_keluarga} />}
 
-                        {pengguna && (
-                            <div className="akun-menu">
-                                {bukanAnak && (
-                                    <Link className="lonceng" href="/notifikasi" aria-label={`Notifikasi${belumDibaca ? `, ${belumDibaca} belum dibaca` : ''}`} aria-current={menu === 'notifikasi' ? 'page' : undefined}>
-                                        <Ikon nama="notifikasi" />
-                                        {belumDibaca > 0 && <b>{belumDibaca > 9 ? '9+' : belumDibaca}</b>}
-                                    </Link>
-                                )}
-                                <Link className="txt akun-tautan" href="/akun">
-                                    {anggota && <Avatar id={anggota.id} nama={anggota.nama} />}
-                                    <span>{pengguna.nama}</span>
-                                </Link>
-                                <Formulir aksi={keluar}><Tombol kelas="txt">Keluar</Tombol></Formulir>
-                            </div>
-                        )}
-                    </div>
-
-                    {anggota ? (
-                        <nav aria-label="Halaman">
+                    {anggota && (
+                        <nav className="menu" aria-label="Halaman">
                             {MENU.filter(([, , , , untukAnak]) => untukAnak || bukanAnak).map(([nama, ikon, label, lanjutan]) => (
                                 <Link key={nama} href={`/${nama}`} aria-current={menu === nama ? 'page' : undefined}>
                                     <Ikon nama={ikon} /><span>{label}<span className="lebar">{lanjutan}</span></span><TandaMemuat />
                                 </Link>
                             ))}
                         </nav>
-                    ) : <div style={{ height: 12 }} />}
+                    )}
+                    {anggota?.peran === 'admin' && (
+                        <div className="ajakan">
+                            <img src="/img/rumah.svg" alt="" width="240" height="130" />
+                            <p>Satu buku keuangan untuk seluruh keluarga.</p>
+                            <Link className="alt" href="/keluarga/undang">Undang anggota</Link>
+                        </div>
+                    )}
                 </div>
-            </header>
 
-            <main>
-                <div className="in"><TempatPesan /></div>
-                {children}
-            </main>
+                <header className="atas">
+                    {anggota && menu !== 'transaksi' && (
+                        <Form className="cari-atas" action="/transaksi" role="search">
+                            <input className="f" type="search" name="cari" maxLength={100} placeholder="Cari transaksi" aria-label="Cari transaksi" />
+                            <button className="alt">Cari</button>
+                        </Form>
+                    )}
+                    {pengguna && (
+                        <div className="akun-menu">
+                            {bukanAnak && (
+                                <Link className="lonceng" href="/notifikasi" aria-label={`Notifikasi${belumDibaca ? `, ${belumDibaca} belum dibaca` : ''}`} aria-current={menu === 'notifikasi' ? 'page' : undefined}>
+                                    <Ikon nama="notifikasi" />
+                                    {belumDibaca > 0 && <b>{belumDibaca > 9 ? '9+' : belumDibaca}</b>}
+                                </Link>
+                            )}
+                            <Link className="txt akun-tautan" href="/akun">
+                                {anggota && <Avatar id={anggota.id} nama={anggota.nama} />}
+                                <span>{pengguna.nama}</span>
+                            </Link>
+                            <Formulir aksi={keluar}><Tombol kelas="txt">Keluar</Tombol></Formulir>
+                        </div>
+                    )}
+                </header>
 
-            <footer>
-                <div className="in soft">Website ini hanya mencatat, tidak memindahkan uang. <Link href="/privasi">Kebijakan privasi</Link></div>
-            </footer>
+                <main>
+                    <div className="in"><TempatPesan /></div>
+                    {children}
+                </main>
+
+                <footer>
+                    <div className="in soft">Website ini hanya mencatat, tidak memindahkan uang. <Link href="/privasi">Kebijakan privasi</Link></div>
+                </footer>
+            </div>
         </>
     );
 }
+
+/** Logo dan nama keluarga. Sebelum punya keluarga, nama aplikasinya. */
+const Merek = ({ nama, ke = '/' }) => (
+    <Link className="brand" href={ke}><img src="/img/favicon.svg" alt="" width="36" height="36" /><span>{nama ?? NAMA_APLIKASI}{nama && <small>{NAMA_APLIKASI}</small>}</span></Link>
+);
 
 /** Kerangka halaman masuk, daftar, dan kata sandi: grafik di satu sisi, formulir di sisi lain. */
 export function HalamanAuth({ judul, ket, children }) {
@@ -91,7 +110,7 @@ export function HalamanAuth({ judul, ket, children }) {
             <title>{`${judul} · ${NAMA_APLIKASI}`}</title>
             <div className="auth">
                 <aside className="auth-sisi">
-                    <Link className="brand" href="/masuk">{NAMA_APLIKASI}</Link>
+                    <Merek ke="/masuk" />
                     <p className="auth-slogan">Satu buku keuangan untuk seluruh keluarga.</p>
                     <figure className="auth-grafik">
                         <div className="auth-bidang" aria-hidden="true">
