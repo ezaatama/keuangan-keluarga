@@ -1,0 +1,26 @@
+{
+  "name": "keuangan-keluarga",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --env-file-if-exists=.env.local --import ./test/pasang.js --test \"test/!(halaman).test.js\"",
+    "db:siapkan": "node --env-file-if-exists=.env.local skrip/siapkan.js",
+    "db:contoh": "node --env-file-if-exists=.env.local skrip/contoh.js",
+    "akun": "node --env-file-if-exists=.env.local skrip/akun.js",
+    "test:halaman": "next build && node --env-file-if-exists=.env.local --import ./test/pasang.js --test test/halaman.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "mysql2": "^3.27.0",
+    "next": "^16.5.3",
+    "nodemailer": "^11.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
