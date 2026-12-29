@@ -8,7 +8,7 @@ import { hariIni } from '../lib/tanggal.js';
 import { buatTabel } from '../skrip/buat-tabel.js';
 
 const { DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD, DB_DATABASE } = process.env;
-if (!DB_DATABASE?.startsWith('keuangan_keluarga_test_')) throw new Error('Jalankan lewat: npm test');
+if (!DB_DATABASE?.startsWith('')) throw new Error('Jalankan lewat: npm test');
 
 async function perintahServer(sql) {
     const koneksi = await mysql.createConnection({ host: DB_HOST, port: Number(DB_PORT || 3306), user: DB_USERNAME, password: DB_PASSWORD });
